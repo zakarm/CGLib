@@ -43,11 +43,11 @@ def calibrate(images: Iterable[np.ndarray | str | Path], board: Chessboard) -> C
 
     for index, source in enumerate(images):
         image = read_image(source) if isinstance(source, (str, Path)) else source
+        found = board.detect(image)
         image_size = (image.shape[1], image.shape[0])
         if size is not None and image_size != size:
             raise ValueError(f"image {index} is {image_size}, but the first image is {size}")
         size = image_size
-        found = board.detect(image)
         if found is None:
             rejected.append(index)
         else:
@@ -62,8 +62,8 @@ def calibrate(images: Iterable[np.ndarray | str | Path], board: Chessboard) -> C
         [board.points] * len(corners),
         [found.reshape(-1, 1, 2).astype(np.float32) for found in corners.values()],
         size,
-        None,
-        None,
+        np.eye(3),  # filled by OpenCV, not used as a first guess
+        np.zeros(5),
     )
     return Calibration(
         camera=Camera(size[0], size[1], matrix, distortion),

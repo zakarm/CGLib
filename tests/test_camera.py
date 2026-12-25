@@ -71,3 +71,19 @@ def test_rejects_wrong_parameters(arguments):
 def test_rejects_points_behind_the_camera():
     with pytest.raises(ValueError, match="in front"):
         CAMERA.project([[0, 0, -1]])
+
+
+def test_parameters_cannot_change():
+    with pytest.raises(ValueError, match="read-only"):
+        CAMERA.matrix[0, 0] = 1
+
+
+def test_load_names_missing_fields(tmp_path):
+    (tmp_path / "camera.json").write_text('{"format": 1, "width": 3, "height": 3}')
+    with pytest.raises(ValueError, match="has no distortion, matrix"):
+        Camera.load(tmp_path / "camera.json")
+
+
+def test_rejects_points_with_a_wrong_shape():
+    with pytest.raises(ValueError, match="shape"):
+        CAMERA.rays([1, 2])

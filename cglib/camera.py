@@ -41,6 +41,9 @@ class Camera:
             raise ValueError("matrix and distortion must be finite numbers")
         if matrix[0, 0] <= 0 or matrix[1, 1] <= 0:
             raise ValueError("focal lengths must be positive")
+        # Read-only, so a camera shared between threads cannot change.
+        matrix.setflags(write=False)
+        distortion.setflags(write=False)
         object.__setattr__(self, "matrix", matrix)
         object.__setattr__(self, "distortion", distortion)
 
@@ -70,7 +73,10 @@ class Camera:
     def rays(self, pixels: np.ndarray) -> np.ndarray:
         """Direction (x, y, 1) in camera coordinates of each pixel (N, 2), distortion removed."""
         straight = self.undistort_points(pixels)
-        return np.column_stack([straight, np.ones(len(straight))]) @ np.linalg.inv(self.matrix).T
+        rays: np.ndarray = (
+            np.column_stack([straight, np.ones(len(straight))]) @ np.linalg.inv(self.matrix).T
+        )
+        return rays
 
     def undistort_points(self, pixels: np.ndarray) -> np.ndarray:
         """Move pixels (N, 2) to where they would be without lens distortion."""
@@ -103,6 +109,9 @@ class Camera:
         data = json.loads(Path(path).read_text(encoding="utf-8"))
         if not isinstance(data, dict) or data.get("format") != _FORMAT_VERSION:
             raise ValueError(f"{path} is not a CGLib camera file of format {_FORMAT_VERSION}")
+        missing = {"width", "height", "matrix", "distortion"} - data.keys()
+        if missing:
+            raise ValueError(f"{path} has no {', '.join(sorted(missing))}")
         return cls(data["width"], data["height"], data["matrix"], data["distortion"])
 
 

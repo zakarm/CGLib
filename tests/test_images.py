@@ -113,3 +113,24 @@ def test_command_line(photos, tmp_path, capsys):
     assert main(["undistort", camera, paths[0], "-o", str(tmp_path)]) == 1
     assert "would replace" in capsys.readouterr().err
     assert main(["undistort", camera, "missing.png", "-o", str(tmp_path / "out")]) == 1
+
+
+def test_detect_accepts_common_image_types(photos):
+    expected = BOARD.detect(photos[0])
+    for channels in (1, 3, 4):
+        image = np.repeat(photos[0][:, :, None], channels, axis=2)
+        np.testing.assert_allclose(BOARD.detect(image), expected, atol=0.1)
+
+
+@pytest.mark.parametrize(
+    "image",
+    [None, np.zeros((9, 9)), np.zeros((0, 0), np.uint8), np.zeros((9, 9, 2), np.uint8)],
+)
+def test_detect_rejects_other_input(image):
+    with pytest.raises(ValueError, match="image must"):
+        BOARD.detect(image)
+
+
+def test_plane_rejects_another_image_size():
+    with pytest.raises(ValueError, match="size of the camera"):
+        Plane.from_image(CAMERA, BOARD, np.zeros((10, 10), np.uint8))
