@@ -1,3 +1,5 @@
+![Apollume CGLib. Calibrate a camera, remove lens distortion and measure on a flat surface. Created by Zakariae Mrabet.](.github/images/banner.png)
+
 # CGLib
 
 [![tests](https://github.com/zakarm/cglib/actions/workflows/tests.yml/badge.svg)](https://github.com/zakarm/cglib/actions/workflows/tests.yml)
@@ -90,6 +92,12 @@ The tests draw artificial photos of a chessboard with a known camera, then check
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and commit rules, and for good first contributions. Report security problems as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## About
+
+An open source project by [Apollume](https://apollume.com), an AI engineering studio. Created by [Zakariae Mrabet](https://github.com/zakarm).
+
+More from Apollume: [tinytransformer](https://github.com/zakarm/tinytransformer), a transformer written from scratch in C++17.
 
 ## License
 
