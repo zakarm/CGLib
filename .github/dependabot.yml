@@ -8,6 +8,8 @@ updates:
       prefix: ci
   - package-ecosystem: pip
     directory: /
+    # Keep support for older versions: change a requirement only when it blocks the new version.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: monthly
     commit-message:
