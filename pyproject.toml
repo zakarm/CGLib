@@ -22,7 +22,7 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Image Processing",
     "Typing :: Typed",
 ]
-dependencies = ["numpy>=1.26", "opencv-python>=4.10"]
+dependencies = ["numpy>=1.26", "opencv-python>=5.1.0.95"]
 
 [project.optional-dependencies]
 dev = ["mypy", "pytest", "pytest-cov", "ruff"]
