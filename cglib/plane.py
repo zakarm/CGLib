@@ -58,7 +58,8 @@ class Plane:
         if not (np.isfinite(depth) & (depth > 0)).all():
             raise ValueError("a pixel does not see the plane")
         points = rays * depth[:, None]
-        return ((points - self.translation) @ self.rotation)[:, :2]
+        located: np.ndarray = ((points - self.translation) @ self.rotation)[:, :2]
+        return located
 
     def distance(self, pixel_a: np.ndarray, pixel_b: np.ndarray) -> float:
         """Real distance between two pixels that lie on the plane."""

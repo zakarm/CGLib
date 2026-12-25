@@ -1,3 +1,5 @@
+![Apollume CGLib. Calibrate a camera, remove lens distortion and measure on a flat surface. Created by Zakariae Mrabet.](.github/images/banner.png)
+
 # CGLib
 
 [![tests](https://github.com/zakarm/cglib/actions/workflows/tests.yml/badge.svg)](https://github.com/zakarm/cglib/actions/workflows/tests.yml)
@@ -73,9 +75,13 @@ cglib calibrate photos/*.png --columns 9 --rows 6 --square 25 -o camera.json
 cglib undistort camera.json frames/*.png -o corrected/
 ```
 
+## Errors
+
+CGLib raises `ValueError` with a clear message when an image has the wrong type or size, when the board is not found, or when a camera file is not valid. A `Camera` cannot change after it is made, so threads can share it.
+
 ## How it is tested
 
-The tests draw artificial photos of a chessboard with a known camera, then check that CGLib finds that camera again and measures the right distances. It has not been compared with a calibrated industrial camera yet. Check the accuracy on your own setup before you rely on it.
+The tests draw artificial photos of a chessboard with a known camera, then check that CGLib finds that camera again and measures the right distances. They run on Linux, Windows and macOS, with Python 3.10 and 3.13. It has not been compared with a calibrated industrial camera yet. Check the accuracy on your own setup before you rely on it.
 
 ## Limits
 
@@ -85,7 +91,13 @@ The tests draw artificial photos of a chessboard with a known camera, then check
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md), which also lists good first contributions.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the branch and commit rules, and for good first contributions. Report security problems as described in [SECURITY.md](SECURITY.md). Changes are listed in [CHANGELOG.md](CHANGELOG.md).
+
+## About
+
+An open source project by [Apollume](https://apollume.com), an AI engineering studio. Created by [Zakariae Mrabet](https://github.com/zakarm).
+
+More from Apollume: [tinytransformer](https://github.com/zakarm/tinytransformer), a transformer written from scratch in C++17.
 
 ## License
 

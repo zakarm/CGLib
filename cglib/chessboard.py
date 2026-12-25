@@ -36,8 +36,22 @@ class Chessboard:
 
     def detect(self, image: np.ndarray) -> np.ndarray | None:
         """Pixel position of each inner corner (N, 2), or None if the board is not found."""
-        gray = image if image.ndim == 2 else cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+        gray = _to_gray(image)
         found, corners = cv2.findChessboardCornersSB(
             gray, (self.columns, self.rows), flags=cv2.CALIB_CB_ACCURACY
         )
         return corners.reshape(-1, 2) if found else None
+
+
+def _to_gray(image: np.ndarray) -> np.ndarray:
+    if not isinstance(image, np.ndarray) or image.dtype != np.uint8 or image.size == 0:
+        raise ValueError("the image must be a non-empty uint8 array")
+    if image.ndim == 2:
+        return image
+    if image.ndim == 3 and image.shape[2] == 1:
+        return image[:, :, 0].copy()
+    if image.ndim == 3 and image.shape[2] == 3:
+        return cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+    if image.ndim == 3 and image.shape[2] == 4:
+        return cv2.cvtColor(image, cv2.COLOR_BGRA2GRAY)
+    raise ValueError(f"the image must have 1, 3 or 4 channels, got shape {image.shape}")
